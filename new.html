@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Deep Love Message</title>
+<style>
+  :root{
+    --bg1:#000428;
+    --bg2:#004e92;
+    --accent:#ff4b6e;
+    --text:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Poppins',sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(-45deg,var(--bg1),var(--bg2),#2b5876,#4e4376);
+    background-size:400% 400%;
+    animation:gradientShift 18s ease infinite;
+    color:var(--text);
+    overflow:hidden;
+  }
+  @keyframes gradientShift{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+  }
+  .card{
+    max-width:850px;width:95%;padding:42px;border-radius:34px;
+    background:rgba(255,255,255,0.07);
+    backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,0.25);
+    box-shadow:0 30px 80px rgba(0,0,0,0.9);
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .photo{
+    width:290px;height:290px;margin:0 auto 28px;border-radius:50%;overflow:hidden;
+    border:5px solid rgba(255,255,255,0.4);
+    animation:photoFloat 6s ease-in-out infinite;
+    position:relative;
+  }
+  .photo::after{
+    content:'';position:absolute;inset:-15px;border-radius:50%;border:3px dashed var(--accent);
+    animation:spin 20s linear infinite;
+  }
+  .photo img{width:100%;height:100%;object-fit:cover}
+  @keyframes photoFloat{0%{transform:translateY(0)}50%{transform:translateY(-20px)}100%{transform:translateY(0)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  h1{font-size:34px;margin-bottom:26px;color:var(--accent);text-shadow:0 4px 18px rgba(0,0,0,0.85)}
+  .typed{font-size:22px;line-height:1.9;min-height:480px;max-height:480px;overflow-y:auto;white-space:pre-wrap;padding:12px}
+  .cursor{display:inline-block;width:3px;height:1.2em;background:var(--text);margin-left:4px;animation:blink 1s steps(2,start) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .animated-word{display:inline-block;animation:wordPulse 2s infinite alternate}
+  @keyframes wordPulse{0%{transform:scale(1);color:#ff4b6e}50%{transform:scale(1.25);color:#ffd6a5}100%{transform:scale(1);color:#42e695}}
+  .actions{margin-top:30px}
+  .btn{padding:14px 28px;border:none;border-radius:18px;cursor:pointer;font-weight:700;
+    background:linear-gradient(90deg,#ff4b6e,#ff9aa2);
+    box-shadow:0 10px 28px rgba(0,0,0,0.7);
+    color:#111;transition:all 0.3s ease;
+  }
+  .btn:hover{transform:scale(1.08)}
+  .heart{position:absolute;width:26px;height:26px;background:var(--accent);transform:rotate(45deg);animation:rise 8s linear infinite;border-radius:6px 6px 0 0}
+  .heart::before,.heart::after{content:'';position:absolute;width:26px;height:26px;background:var(--accent);border-radius:50%}
+  .heart::before{top:-13px;left:0}
+  .heart::after{left:-13px;top:0}
+  @keyframes rise{0%{transform:translateY(0) scale(0.6) rotate(45deg);opacity:0.9}50%{opacity:1}100%{transform:translateY(-150vh) scale(1.3) rotate(45deg);opacity:0}}
+  .star{position:absolute;width:5px;height:5px;background:#fff;border-radius:50%;opacity:0.7;animation:twinkle 4s linear infinite alternate}
+  @keyframes twinkle{0%{opacity:0.2;transform:scale(0.5)}50%{opacity:1;transform:scale(1.3)}100%{opacity:0.3;transform:scale(0.7)}}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="photo">
+      <img src="pic1.jpeg" alt="her photo">
+    </div>
+    <h1>तुम मेरी आत्मा की <span class="animated-word">धड़कन</span> हो 💖</h1>
+    <div class="typed" id="typed"></div>
+    <div class="actions">
+      <button class="btn" id="replay">Replay</button>
+    </div>
+  </div>
+<script>
+  const lines=[
+    "तुम्हारी आँखों में मैं अपनी दुनिया देखता हूँ।",
+    "तुम मेरी हर ख़ुशी की वजह हो, मेरी हर दुआ में सिर्फ तुम ही हो।",
+    "तेरी हँसी मेरे लिए सुकून और मेरी ज़िंदगी का संगीत है।",
+    "तुम्हारे बिना मेरी धड़कनें अधूरी हैं, और तुम्हारे साथ हर पल पूरी दुनिया है।",
+    "तुम मेरी ताकत, मेरी पहचान और मेरी सबसे बड़ी खुशी हो।",
+    "तुम्हारे साथ मेरी हर सांस, मेरी हर सोच और मेरा हर पल खास है।",
+    "तुम मेरी जन्नत, मेरी दुआ और मेरा सब कुछ हो, हमेशा और हमेशा के लिए।",
+    "तुम मेरी दुनिया की सबसे हसीन रौशनी हो, मेरी हर दुआ में सिर्फ तुम ही हो।",
+    "तुम्हारे बिना मेरी रातें अधूरी और मेरे दिन फीके हैं।"
+  ];
+  const colors=['#ff4b6e','#ff9aa2','#ffd6a5','#6a4c93','#4d96ff','#42e695','#f72585'];
+  const typedEl=document.getElementById('typed');
+  const replayBtn=document.getElementById('replay');
+  let idxLine=0,idxChar=0;
+  function typeOnce(){
+    if(idxLine>=lines.length){idxLine=0;}
+    const line=lines[idxLine];
+    typedEl.style.color=colors[Math.floor(Math.random()*colors.length)];
+    if(idxChar<=line.length){
+      typedEl.innerHTML=lines.slice(0,idxLine).map(l=>`<div>${l}</div>`).join('')+'<div>'+line.slice(0,idxChar)+'<span class="cursor"></span></div>';
+      idxChar++;
+      typedEl.scrollTop = typedEl.scrollHeight;
+      setTimeout(typeOnce,50);
+    }else{idxLine++;idxChar=0;setTimeout(typeOnce,700);}
+  }
+  function startTyping(){idxLine=0;idxChar=0;typedEl.innerHTML='';typedEl.scrollTop=0;typeOnce();}
+  replayBtn.addEventListener('click',startTyping);
+  startTyping();
+
+  function spawnHeart(){
+    const heart=document.createElement('div');
+    heart.className='heart';
+    heart.style.left=Math.random()*100+'%';
+    heart.style.animationDuration=(5+Math.random()*6)+'s';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),12000);
+  }
+  setInterval(spawnHeart,800);
+
+  for(let i=0;i<60;i++){
+    const star=document.createElement('div');
+    star.className='star';
+    star.style.left=Math.random()*100+'%';
+    star.style.top=Math.random()*100+'%';
+    star.style.animationDuration=(2+Math.random()*3)+'s';
+    document.body.appendChild(star);
+  }
+</script>
+</body>
+</html>
